@@ -7,10 +7,13 @@
 <link rel="icon" href="data:,">
 <title>Google 2026 AI 技巧整理</title>
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;min-width:0}
+img,video,iframe,table,pre,code{max-width:100%}
+pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%}
 :root{--bg:#070812;--panel:rgba(27,29,47,.86);--line:rgba(254,240,214,.16);--text:#f3ead9;--body:#ece1cd;--muted:#e9dfd2;--secondary:#aeb8d6;--soft:#aeb8d6;--cream:#fef3c7;--peach:#fed7aa;--mint:#bbf7d0;--sky:#bae6fd;--title-a:#fef08a;--title-b:#fdba74;--card-title:#fbbf24;--label-what:#6ee7b7;--label-how:#7dd3fc;--label-prompt:#c4b5fd;--label-limit:#fda4af;--label-why:#fde68a;--prompt-text:#d9f99d;--link:#22d3ee}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:clamp(15px,14px + .3vw,17px);line-height:1.75;color:var(--text);background:radial-gradient(900px 600px at 85% -10%,rgba(139,92,246,.30),transparent 60%),radial-gradient(800px 550px at -10% 20%,rgba(56,150,200,.26),transparent 60%),linear-gradient(160deg,#05060f 0%,#0c1128 45%,#19122e 100%);min-height:100vh;overflow-x:clip;overflow-wrap:break-word;line-break:strict;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:clamp(15px,14px + .3vw,17px);line-height:1.75;color:var(--text);background:radial-gradient(900px 600px at 85% -10%,rgba(139,92,246,.30),transparent 60%),radial-gradient(800px 550px at -10% 20%,rgba(56,150,200,.26),transparent 60%),linear-gradient(160deg,#05060f 0%,#0c1128 45%,#19122e 100%);min-height:100vh;max-width:100%;overflow-x:clip;overflow-wrap:break-word;line-break:strict;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 a{color:var(--link);font-weight:700;text-underline-offset:3px;overflow-wrap:anywhere}
 button,input{font:inherit}
 button{min-height:44px;cursor:pointer}
@@ -18,7 +21,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .wrap{width:100%;max-width:none;margin:0;padding:clamp(20px,3vw,44px) clamp(16px,2.5vw,40px) clamp(40px,5vw,72px)}
 .hero{width:100%;max-width:none;padding:clamp(2px,1.5vw,12px) 0 clamp(18px,3vw,28px)}
 .hero .kicker{color:var(--label-what);font-weight:700;letter-spacing:.08em;font-size:clamp(12.5px,12px + .25vw,14px);line-height:1.6}
-.hero h1{font-size:clamp(28px,3.2vw,48px);line-height:1.22;margin:.3em 0 .38em;color:var(--title-a);background:linear-gradient(92deg,var(--title-a) 0%,#fde68a 45%,var(--title-b) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+.hero h1{font-size:clamp(28px,3.2vw,48px);line-height:1.22;margin:.3em 0 .38em;color:var(--title-a);background:linear-gradient(92deg,var(--title-a) 0%,#fde68a 45%,var(--title-b) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;overflow-wrap:break-word;text-wrap:balance}
 .hero p{color:var(--body);font-size:clamp(15px,14px + .35vw,19px);line-height:1.75;width:100%;max-width:none;margin:0;text-wrap:pretty}
 .hero .src{width:100%;max-width:none;margin-top:14px;font-size:clamp(13.5px,13px + .25vw,15px);line-height:1.75;color:var(--secondary);overflow-wrap:anywhere}
 .layout{display:grid;grid-template-columns:clamp(240px,18vw,340px) minmax(0,1fr);gap:clamp(16px,2vw,32px);align-items:start}
@@ -42,7 +45,7 @@ aside h2{font-size:clamp(16px,15px + .3vw,18px);line-height:1.45;margin:0 0 12px
 .resultinfo{color:var(--secondary);font-size:clamp(14px,13.5px + .25vw,15.5px);margin:12px 2px 0;line-height:1.65;overflow-wrap:anywhere}
 .resultinfo strong{color:var(--title-a);font-size:1.08em}
 .cat-title{--bright:#fde68a;margin:4px 2px 14px;font-size:clamp(22px,19px + 1.1vw,32px);line-height:1.35;color:var(--bright);letter-spacing:.01em;text-wrap:balance;overflow-wrap:break-word}
-.cat-title .cat-count{color:var(--secondary);font-size:.58em;font-weight:700;margin-left:10px;white-space:nowrap}
+.cat-title .cat-count{color:var(--secondary);font-size:.58em;font-weight:700;margin-left:10px;white-space:normal}
 .cards{display:grid;grid-template-columns:1fr;gap:clamp(12px,1.6vw,22px);align-items:stretch}
 .card{--c:#e2e8f0;--rgb:226,232,240;--ink:#1e293b;background:var(--panel);border:1px solid rgba(var(--rgb),.34);border-radius:20px;padding:clamp(16px,2.6vw,24px) clamp(15px,2.8vw,26px);backdrop-filter:blur(10px);min-width:0}
 .why{background:var(--cream);color:#451a03;border-radius:14px;padding:12px 15px;font-size:clamp(14.5px,14px + .25vw,16px);line-height:1.75;margin-bottom:16px}
@@ -54,7 +57,7 @@ aside h2{font-size:clamp(16px,15px + .3vw,18px);line-height:1.45;margin:0 0 12px
 .card h3{margin:2px 0 4px;font-size:clamp(18px,16.5px + .55vw,22px);font-weight:800;line-height:1.45;color:var(--card-title);text-wrap:balance;overflow-wrap:break-word}
 .catlabel{color:var(--secondary);font-size:clamp(12.5px,12px + .2vw,13.5px);font-weight:700;letter-spacing:.04em;line-height:1.55}
 .card p{font-size:clamp(15px,14.3px + .3vw,17px);line-height:1.82;margin:10px 0 0;color:var(--body);text-wrap:pretty}
-.tag{display:inline-block;border-radius:999px;padding:1px 11px;margin-right:9px;font-size:.86em;font-weight:800;line-height:1.65;vertical-align:1px;white-space:nowrap}
+.tag{display:inline-block;max-width:100%;border-radius:999px;padding:1px 11px;margin-right:9px;font-size:.86em;font-weight:800;line-height:1.65;vertical-align:1px;white-space:normal;overflow-wrap:anywhere}
 .tag-what{color:var(--label-what);background:rgba(110,231,183,.14);box-shadow:inset 0 0 0 1px rgba(110,231,183,.45)}
 .tag-how{color:var(--label-how);background:rgba(125,211,252,.14);box-shadow:inset 0 0 0 1px rgba(125,211,252,.45)}
 .tag-limit{color:var(--label-limit);background:rgba(253,164,175,.14);box-shadow:inset 0 0 0 1px rgba(253,164,175,.5)}
@@ -107,26 +110,33 @@ footer .copyright{margin-top:10px}
 .reason{background:var(--cream);color:#451a03;border-radius:14px;padding:12px 15px;font-size:clamp(14.5px,14px + .25vw,16px);line-height:1.75;margin-bottom:16px}
 .reason b{color:#047857}
 .empty .primarybtn{margin-top:14px}
-@media(max-width:767px){.formrow{grid-template-columns:1fr}.catnav{flex-direction:row;flex-wrap:wrap;overflow:visible}.catbtn{width:auto;flex:1 1 auto;white-space:normal}}
-@media(max-width:479px){.personal{border-radius:16px;padding:16px 14px}.primarybtn,.ghostbtn,.dangerbtn{width:100%}.rec-summary button{flex-wrap:wrap}}
-
+/* No horizontal scrolling anywhere: rows wrap, long words/URLs break. */
+.catbtn>span:first-child{flex:1 1 auto;overflow-wrap:anywhere}
+.chip,.rec-summary button,.rec-summary span,.loadednote,.formerror,.copynote{overflow-wrap:anywhere}
+.rec-summary button{flex-wrap:wrap}
+.card p,.card h3,.catlabel,.reason,.why,.personal p,.hero p,footer p,.asidenote,.empty{overflow-wrap:anywhere}
+.prompt,.limit,.searchbox,.personal,aside,.card{max-width:100%}
 @media(max-width:1023px){
  aside{padding:14px}
  .catbtn{padding:10px 11px}
 }
 @media(max-width:767px){
+ .formrow{grid-template-columns:minmax(0,1fr)}
  .layout{grid-template-columns:minmax(0,1fr)}
  aside{position:static;padding:14px}
- .catnav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
- .catbtn{width:auto;flex:0 0 auto;white-space:nowrap}
- .searchrow{flex-direction:column;flex-wrap:nowrap}
+ .catnav{flex-direction:row;flex-wrap:wrap}
+ .catbtn{width:auto;flex:1 1 calc(50% - 4px);white-space:normal}
+ .searchrow{flex-direction:column;flex-wrap:wrap}
  .searchrow input{flex:none;width:100%}
  .clearbtn{align-self:flex-start}
 }
 @media(max-width:479px){
+ .personal{border-radius:16px;padding:16px 14px}
+ .primarybtn,.ghostbtn,.dangerbtn{width:100%}
+ .catbtn{flex:1 1 100%}
  .card{padding:16px 14px;border-radius:16px}
  .cardhead{gap:10px}
- .card .tag{display:block;width:fit-content;margin:0 0 7px}
+ .card .tag{display:block;width:fit-content;max-width:100%;margin:0 0 7px}
  .prompt{padding:13px 14px}
  .copybtn{width:100%}
  .clearbtn{width:100%;align-self:stretch}
@@ -135,7 +145,6 @@ footer .copyright{margin-top:10px}
  .searchbox,aside{border-radius:16px}
 }
 [hidden]{display:none!important}
-@media(max-width:767px){.catnav{flex-direction:row;flex-wrap:wrap;overflow:visible}.catbtn{width:auto;flex:1 1 42%;white-space:normal}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* Full-width RWD: content stretches with the viewport */
