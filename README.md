@@ -2,7 +2,9 @@
 
 Google 2026 AI 技巧中文整理：把 Google 官方部落格 2026 年 12 月 21 日發布的
 「Google's 70 best AI tips and prompts of 2026」共 70 項技巧，依用途分類，
-翻譯成繁體中文（台灣用語）並整理成容易懂的說法，附「優先試用 10 項（教學與論文）」精選與關鍵字搜尋。
+翻譯成繁體中文（台灣用語）並整理成容易懂的說法，附關鍵字搜尋。
+訪客可填寫自己的需求（用途、目標、常用工具、熟悉程度），本站會依需求編列適合的推薦清單；
+需求與清單只存在訪客自己裝置的瀏覽器（localStorage），不會上傳到任何伺服器。
 
 - 線上網站：https://gabcichen.github.io/MagicLang/
 - 原文來源：https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/

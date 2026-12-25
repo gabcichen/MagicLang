@@ -68,6 +68,47 @@ aside h2{font-size:clamp(16px,15px + .3vw,18px);line-height:1.45;margin:0 0 12px
 footer{color:var(--secondary);font-size:clamp(13.5px,13px + .25vw,15px);line-height:1.8;margin-top:28px;padding:0 4px;overflow-wrap:anywhere}
 footer p{margin:0;text-wrap:pretty}
 footer .copyright{margin-top:10px}
+
+.personal{margin:0 0 clamp(18px,3vw,26px);background:linear-gradient(150deg,rgba(110,231,183,.14),rgba(196,181,253,.14) 55%,rgba(253,230,138,.10));border:1px solid rgba(110,231,183,.45);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.personal h2{margin:0 0 8px;font-size:clamp(21px,18px + 1vw,30px);line-height:1.35;color:var(--label-what)}
+.personal p{margin:0;color:var(--body);line-height:1.8;max-width:78ch}
+.personal .privacy{margin-top:10px;color:var(--label-why);font-weight:700;font-size:.94em}
+.personal-intro{margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.primarybtn,.ghostbtn,.dangerbtn{min-height:46px;border-radius:13px;padding:10px 20px;font-weight:800;font-size:clamp(14.5px,14px + .25vw,16.5px)}
+.primarybtn{border:1px solid var(--mint);background:var(--mint);color:#052e16}
+.primarybtn:hover{background:#dcfce7}
+.ghostbtn{border:1px solid var(--sky);background:rgba(186,230,253,.14);color:var(--sky)}
+.ghostbtn:hover{background:rgba(186,230,253,.26)}
+.dangerbtn{border:1px solid var(--label-limit);background:rgba(253,164,175,.12);color:var(--label-limit)}
+.dangerbtn:hover{background:rgba(253,164,175,.24)}
+#profile-form{margin-top:18px;display:grid;gap:18px}
+#profile-form fieldset{border:0;margin:0;padding:0;min-width:0}
+#profile-form legend,#profile-form .flabel{display:block;font-weight:800;margin-bottom:10px;padding:0;font-size:clamp(15.5px,15px + .3vw,17.5px)}
+.legend-use{color:var(--label-why)}.legend-goal{color:var(--peach)}.legend-tool{color:var(--label-how)}.legend-level{color:var(--label-prompt)}.legend-count{color:var(--label-what)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid rgba(254,240,214,.4);background:rgba(10,14,30,.55);color:var(--body);cursor:pointer;font-weight:600;line-height:1.45}
+.chip input{width:18px;height:18px;flex:none;accent-color:#6ee7b7;margin:0}
+.chip:has(input:checked){background:var(--cream);border-color:var(--cream);color:#451a03}
+.chip:has(input:focus-visible){outline:3px solid var(--cream);outline-offset:2px}
+#goal{width:100%;min-height:48px;border-radius:13px;border:1px solid rgba(254,215,170,.55);background:rgba(10,14,30,.72);color:#fff7e8;padding:11px 15px;font-size:16px}
+#goal::placeholder{color:var(--secondary)}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.formerror{color:var(--label-limit);font-weight:700;min-height:1.6em}
+.formactions,.resultactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.loadednote{color:var(--label-what);font-weight:800}
+.rec-summary{margin:14px 0 6px;padding:0;list-style:none;display:grid;gap:8px}
+.rec-summary button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;background:rgba(10,14,30,.55);border:1px solid rgba(110,231,183,.35);border-radius:13px;padding:11px 15px;color:var(--body);line-height:1.6}
+.rec-summary button:hover{border-color:var(--mint)}
+.rec-summary .rnum{flex:none;font-weight:800;color:var(--label-what)}
+.rec-summary .rtitle{font-weight:700;color:var(--card-title)}
+.rec-summary .rreason{color:var(--secondary);font-size:.92em}
+.copynote{color:var(--label-what);font-weight:700;margin-top:10px;min-height:1.6em}
+.reason{background:var(--cream);color:#451a03;border-radius:14px;padding:12px 15px;font-size:clamp(14.5px,14px + .25vw,16px);line-height:1.75;margin-bottom:16px}
+.reason b{color:#047857}
+.empty .primarybtn{margin-top:14px}
+@media(max-width:767px){.formrow{grid-template-columns:1fr}.catnav{flex-direction:row;flex-wrap:wrap;overflow:visible}.catbtn{width:auto;flex:1 1 auto;white-space:normal}}
+@media(max-width:479px){.personal{border-radius:16px;padding:16px 14px}.primarybtn,.ghostbtn,.dangerbtn{width:100%}.rec-summary button{flex-wrap:wrap}}
+
 @media(max-width:1023px){
  .layout{grid-template-columns:228px minmax(0,1fr)}
  aside{padding:14px}
@@ -93,6 +134,8 @@ footer .copyright{margin-top:10px}
  .why{padding:11px 13px}
  .searchbox,aside{border-radius:16px}
 }
+[hidden]{display:none!important}
+@media(max-width:767px){.catnav{flex-direction:row;flex-wrap:wrap;overflow:visible}.catbtn{width:auto;flex:1 1 42%;white-space:normal}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -101,14 +144,50 @@ footer .copyright{margin-top:10px}
 <header class="hero">
 <div class="kicker">GOOGLE 官方部落格 · 2026 年精選</div>
 <h1>Google 2026 年 70 個 AI 技巧與提示詞</h1>
-<p>這是 Google 在 2026 年分享的 Gemini、搜尋 AI 模式、Ask Maps、Chrome 裡的 Gemini 等工具用法精選。左邊依用途分類，右邊把每一項翻成容易懂的中文：先說它能做什麼，再說怎麼用；原文有給提示詞範例的附上中文版可直接複製，有裝置、方案、地區或期限限制的也一併保留。</p>
+<p>這是 Google 在 2026 年分享的 Gemini、搜尋 AI 模式、Ask Maps、Chrome 裡的 Gemini 等工具用法精選。左邊依用途分類，右邊把每一項翻成容易懂的中文：先說它能做什麼，再說怎麼用；原文有給提示詞範例的附上中文版可直接複製，有裝置、方案、地區或期限限制的也一併保留。也可以在下方填寫你的需求，產生專屬於你的推薦清單。</p>
 <p class="src">來源：Google 官方部落格《Google’s 70 best AI tips and prompts of 2026》，發布日期 2026-12-21。原文版權 © Google。<a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" target="_blank" rel="noopener">閱讀原文</a></p>
 </header>
+
+<section class="personal" id="personal" aria-labelledby="personal-title">
+<h2 id="personal-title">✦ 依我的需求推薦</h2>
+<p>告訴我們你想用 AI 做什麼，我們會從 70 項技巧中，依你的用途、目標、常用工具與熟悉程度，編列一份適合你的清單，並說明每一項的推薦理由。</p>
+<p class="privacy">你的需求只存在這台裝置的瀏覽器裡，不會上傳到任何伺服器；清除瀏覽器資料後會消失。</p>
+<div class="personal-intro" id="personal-intro">
+<p>還沒有你的推薦清單。花一分鐘填寫需求，就能得到專屬於你的版本。</p>
+<button class="primarybtn" id="start-profile" type="button">開始填寫需求</button>
+</div>
+<form id="profile-form" hidden>
+<fieldset><legend class="legend-use">主要用途（可多選）</legend><div class="chips" id="use-options"></div></fieldset>
+<div><label class="flabel legend-goal" for="goal">想達成的目標</label>
+<input id="goal" type="text" placeholder="例如：備課出題、整理研究資料、規劃旅行" autocomplete="off"></div>
+<fieldset><legend class="legend-tool">常用工具（可多選）</legend><div class="chips" id="tool-options"></div></fieldset>
+<div class="formrow">
+<fieldset><legend class="legend-level">熟悉程度</legend><div class="chips" id="level-options"></div></fieldset>
+<fieldset><legend class="legend-count">推薦數量</legend><div class="chips" id="count-options"></div></fieldset>
+</div>
+<p class="formerror" id="form-error" role="alert"></p>
+<div class="formactions">
+<button class="primarybtn" type="submit">產生我的推薦清單</button>
+<button class="ghostbtn" id="cancel-profile" type="button" hidden>取消修改</button>
+</div>
+</form>
+<div id="personal-result" hidden>
+<p class="loadednote" id="loaded-note"></p>
+<ol class="rec-summary" id="rec-summary"></ol>
+<div class="resultactions">
+<button class="ghostbtn" id="modify-profile" type="button">修改需求</button>
+<button class="ghostbtn" id="regenerate-profile" type="button">重新產生</button>
+<button class="primarybtn" id="copy-list" type="button">複製我的清單</button>
+<button class="dangerbtn" id="clear-profile" type="button">清除本機資料</button>
+</div>
+<p class="copynote" id="copy-note" aria-live="polite"></p>
+</div>
+</section>
 <div class="layout">
 <aside>
 <h2>依用途分類</h2>
 <nav class="catnav" id="catnav" aria-label="技巧分類"></nav>
-<p class="asidenote">「優先試用 10 項」是從 70 項中精選重複顯示，不計入 9 大分類加總的 70 項。</p>
+<p class="asidenote">「✦ 我的推薦」依你在上方填寫的需求產生，只存在這台裝置的瀏覽器裡，不計入 9 大分類加總的 70 項。</p>
 </aside>
 <main>
 <section class="searchbox">
@@ -127,7 +206,7 @@ footer .copyright{margin-top:10px}
 </div>
 <script>
 var CATS=[
-{id:"featured",name:"★ 優先試用 10 項（教學與論文）"},
+{id:"mine",name:"✦ 我的推薦"},
 {id:"all",name:"全部 70 項"},
 {id:"work",name:"工作與生產力"},
 {id:"assistant",name:"Gemini 個人助理與日常代辦"},
@@ -141,7 +220,7 @@ var CATS=[
 ];
 
 var CATCOLORS={
-featured:{c:"#fde68a",rgb:"253,230,138",ink:"#451a03",bright:"#facc15"},
+mine:{c:"#bbf7d0",rgb:"187,247,208",ink:"#052e16",bright:"#4ade80"},
 all:{c:"#e7e5e4",rgb:"231,229,228",ink:"#292524",bright:"#ffffff"},
 work:{c:"#fed7aa",rgb:"254,215,170",ink:"#431407",bright:"#fb923c"},
 assistant:{c:"#fbcfe8",rgb:"251,207,232",ink:"#500724",bright:"#f472b6"},
@@ -154,19 +233,134 @@ photo:{c:"#f5d0fe",rgb:"245,208,254",ink:"#4a044e",bright:"#e879f9"},
 safe:{c:"#bfdbfe",rgb:"191,219,254",ink:"#172554",bright:"#60a5fa"}
 };
 function colorStyle(id){var k=CATCOLORS[id]||CATCOLORS.all;return "--c:"+k.c+";--rgb:"+k.rgb+";--ink:"+k.ink+";--bright:"+(k.bright||k.c)}
-var FEATURED=[
-[10,"論文優先","你的博士論文以 Gemini 為主，先用筆記本把竹竹苗選校機制、文獻與模擬想法集中在同一個專案脈絡，後續追問不用每次重貼背景。"],
-[11,"論文優先","你同時用 ChatGPT、Claude、Perplexity 輔助，把舊對話與偏好帶進 Gemini，整合多個 AI 的討論時不用從零交代。"],
-[4,"論文優先","竹竹苗選校資料表需要查證學校與招生資訊，一次填多格又附網頁引用，方便逐格核對來源、減少手抄錯誤。"],
-[32,"論文優先","讀論文 PDF 或試算表時只取需要的頁、分頁與儲存格，脈絡更聚焦，也避免整份檔案塞爆對話。"],
-[35,"論文優先","查文獻或學校網頁時不用切換視窗，側邊欄就能摘要長文、並排比較不同分頁的說法。"],
-[20,"教學與開發","把國中數學講義變成測驗、閃卡或計算工具，課堂形成性評量可以先快速做原型，再依學生反應調整。"],
-[22,"教學與開發","把教材來源轉成簡報與影片概覽，備課或讓學生課前預習、課後複習，都多一種呈現方式。"],
-[23,"教學與開發","數學與科學概念用可旋轉的互動模型呈現，學生能自己操作觀察，比只看靜態圖更容易理解變化。"],
-[28,"教學與開發","「數勇者の試煉」的新玩法或介面先手繪草圖，拍照就能變成可操作原型，快速驗證想法再正式開發。"],
-[27,"教學與開發","遊戲開發、測試與重構可交給代理人平行處理，你只需審查結果，適合把時間留給教學設計與論文。"]
+var USES=[["teach","教學"],["study","研究學習"],["work","工作生產力"],["dev","寫程式開發"],["create","內容創作"],["life","生活購物"],["travel","旅遊地圖"],["home","居家健康"],["family","家庭管理"]];
+var TOOLS=[["gemini","Gemini"],["search","Google 搜尋"],["chrome","Chrome"],["workspace","Gmail／文件／試算表"],["maps","Google 地圖"],["photos","Google 相簿"],["youtube","YouTube"],["android","Pixel／Android"]];
+var LEVELS=[["beginner","新手"],["advanced","進階"],["developer","開發者"]];
+var USE_NAME={},TOOL_NAME={},LEVEL_NAME={};
+USES.forEach(function(u){USE_NAME[u[0]]=u[1]});TOOLS.forEach(function(t){TOOL_NAME[t[0]]=t[1]});LEVELS.forEach(function(l){LEVEL_NAME[l[0]]=l[1]});
+var CAT_TAGS={
+work:{u:["work","study"],t:["gemini","workspace"],l:1},
+assistant:{u:["life","work"],t:["gemini"],l:0},
+learn:{u:["study","teach"],t:["gemini","search"],l:0},
+dev:{u:["dev","create"],t:["gemini"],l:2},
+shop:{u:["life"],t:["search","gemini"],l:0},
+home:{u:["home","life"],t:["gemini"],l:0},
+travel:{u:["travel"],t:["maps","gemini","search"],l:0},
+photo:{u:["create","life"],t:["photos","gemini"],l:0},
+safe:{u:["family","home"],t:["android","search"],l:0}
+};
+var ITEM_TAGS={
+1:{u:["work"],t:["gemini"],l:0,k:"履歷 求職 面試"},
+2:{u:["work","life"],t:["workspace"],l:0,k:"語音 口述 筆記 信件 文件"},
+3:{u:["work","teach"],t:["workspace"],l:0,k:"會議 翻譯 通話 語言"},
+4:{u:["work","study"],t:["workspace"],l:1,k:"試算表 資料整理 查證 表格 引用"},
+5:{u:["work","dev"],t:["workspace"],l:1,k:"markdown 文件 寫作 筆記"},
+6:{u:["work","life","study"],t:["chrome","gemini"],l:1,k:"提示詞 快捷 比較 網頁"},
+7:{u:["work","life"],t:["workspace"],l:0,k:"信箱 郵件 摘要 搜尋信件"},
+8:{u:["work"],t:["workspace"],l:0,k:"會議 筆記 待辦 追蹤"},
+9:{u:["create","teach"],t:["workspace","gemini"],l:1,k:"影片 剪輯 教材 簡報"},
+10:{u:["study","teach","work"],t:["gemini"],l:0,k:"筆記 專案 資料整理 研究 學習 課程"},
+11:{u:["study","work"],t:["gemini"],l:1,k:"匯入 對話紀錄 換工具 資料整理"},
+12:{u:["life","home","study"],t:["gemini","android"],l:0,k:"相機 即時 說明書 幫忙"},
+13:{u:["life","work"],t:["gemini","workspace"],l:0,k:"行程 信箱 日曆 彙報 代辦"},
+14:{u:["life","home"],t:["android"],l:1,k:"小工具 目標追蹤 支出 倒數"},
+15:{u:["life","work","travel"],t:["chrome","gemini"],l:1,k:"代辦 訂票 訂購 網路任務 自動瀏覽"},
+16:{u:["life","work","study"],t:["gemini","workspace"],l:1,k:"代理人 代辦 日曆 信件 計畫"},
+17:{u:["life","work"],t:["android","gemini"],l:0,k:"語音輸入 訊息 回覆"},
+18:{u:["study","life","travel"],t:["search","android"],l:0,k:"搜尋 相機 即時問答"},
+19:{u:["life","travel","study"],t:["search"],l:0,k:"追蹤 通知 降價 活動 票"},
+20:{u:["teach","study","create"],t:["gemini"],l:0,k:"備課 出題 測驗 閃卡 教材 講義 計算器 文件"},
+21:{u:["teach","study"],t:["gemini","android"],l:0,k:"錄音 筆記 講課 課堂 學習"},
+22:{u:["teach","study","create"],t:["gemini"],l:0,k:"簡報 影片概覽 教材 報告 備課"},
+23:{u:["teach","study","create"],t:["gemini"],l:1,k:"互動 模擬 3d 概念 教學 教材"},
+24:{u:["teach","study"],t:["search"],l:0,k:"出題 測驗 練習 考試 備課"},
+25:{u:["study","life"],t:["android","search"],l:0,k:"圈選搜尋 辨識 畫面"},
+26:{u:["study","travel"],t:["android"],l:0,k:"語言 翻譯 口說 發音 學習"},
+27:{u:["dev"],t:["gemini"],l:2,k:"程式 開發 測試 代理人 重構"},
+28:{u:["dev","create","teach"],t:["gemini"],l:1,k:"草圖 原型 app 應用程式 介面"},
+29:{u:["dev"],t:["gemini","android"],l:2,k:"app 應用程式 網站 開發 android"},
+30:{u:["create","dev"],t:["gemini"],l:1,k:"互動世界 遊戲 創作"},
+31:{u:["dev"],t:["gemini"],l:2,k:"api 文件 程式 開發 sdk"},
+32:{u:["dev","study"],t:["gemini"],l:2,k:"api pdf 資料 文件 試算表 研究"},
+33:{u:["dev"],t:["gemini"],l:2,k:"離線 模型 本機 開發"},
+34:{u:["life","work"],t:["gemini","search","photos"],l:1,k:"個人化 財務 報稅 文件整理"},
+35:{u:["work","study"],t:["chrome","gemini"],l:0,k:"摘要 網頁 比較 文獻 資料 側邊欄"},
+36:{u:["life","work"],t:["workspace","gemini"],l:0,k:"訂閱 信箱 省錢 收費"},
+37:{u:["life","create"],t:["search","android"],l:0,k:"二手 穿搭 購物 辨識"},
+38:{u:["life"],t:["gemini"],l:0,k:"禮物 預算 購物 送禮"},
+39:{u:["life"],t:["search"],l:1,k:"購物 願望清單 優惠 降價"},
+40:{u:["life"],t:["search"],l:0,k:"比價 購物 降價 優惠"},
+41:{u:["home","family"],t:["gemini"],l:0,k:"智慧家庭 對話 新聞"},
+42:{u:["home","create"],t:["search","photos"],l:0,k:"房間 佈置 家具 裝潢"},
+43:{u:["home","life","create"],t:["gemini","photos"],l:0,k:"穿搭 造型 購物"},
+44:{u:["home","life"],t:["photos"],l:0,k:"衣櫥 穿搭 相簿 試穿"},
+45:{u:["home","life"],t:["gemini"],l:0,k:"食譜 料理 食材 晚餐"},
+46:{u:["home"],t:["android"],l:0,k:"健康 健身 睡眠 運動 營養"},
+47:{u:["home","life","create"],t:["youtube"],l:0,k:"影片 音樂 推薦 podcast"},
+48:{u:["travel"],t:["search","gemini"],l:0,k:"旅行 行程 規劃 飯店 航班"},
+49:{u:["travel","study"],t:["android"],l:1,k:"翻譯 導航 智慧眼鏡 語言"},
+50:{u:["travel"],t:["search"],l:0,k:"機票 便宜 旅行 航班"},
+51:{u:["travel","life"],t:["maps"],l:0,k:"地圖 餐廳 地點 附近"},
+52:{u:["travel","life"],t:["maps"],l:0,k:"地圖 清單 收藏 餐廳"},
+53:{u:["travel"],t:["maps","gemini"],l:0,k:"導航 開車 路線 沿途"},
+54:{u:["travel"],t:["gemini"],l:0,k:"旅行 預算 行程 比較"},
+55:{u:["travel"],t:["search"],l:0,k:"機票 價格 追蹤 降價"},
+56:{u:["create","life"],t:["photos"],l:0,k:"影片 風格 剪輯"},
+57:{u:["create","life"],t:["photos","youtube"],l:0,k:"影片 精華 剪輯 配樂"},
+58:{u:["create","life"],t:["photos"],l:0,k:"修照片 修圖 照片"},
+59:{u:["life","create"],t:["photos"],l:0,k:"回顧 照片 分享"},
+60:{u:["create","life"],t:["gemini","photos"],l:1,k:"生圖 圖片 個人化 創作"},
+61:{u:["create"],t:["gemini","photos"],l:1,k:"修圖 圖片 換色 貼圖 設計"},
+62:{u:["family"],t:["android"],l:0,k:"孩子 家長控制 螢幕時間 家庭"},
+63:{u:["family","study","work"],t:["search"],l:1,k:"ai辨識 假訊息 查證 浮水印"},
+64:{u:["life","family"],t:["search","youtube"],l:0,k:"廣告 隱私 設定"},
+65:{u:["family","life","work"],t:["search"],l:0,k:"安全 密碼 通行金鑰 帳戶"},
+66:{u:["family","life"],t:["search"],l:0,k:"詐騙 廣告 安全 檢舉"},
+67:{u:["family","life"],t:["android"],l:0,k:"來電 篩選 詐騙 電話"},
+68:{u:["family","life"],t:["android","search"],l:0,k:"簡訊 詐騙 查證 安全"},
+69:{u:["family"],t:["android"],l:0,k:"孩子 螢幕時間 家長控制 家庭"},
+70:{u:["family","life"],t:["search"],l:0,k:"帳戶 復原 安全 密碼"}
+};
+var GOAL_HINTS=[
+[["備課","出題","測驗","課堂","學生","教學","教材","講義","閃卡"],[20,22,23,24,21,10],"教學備課"],
+[["研究","文獻","資料整理","筆記","摘要","學習"],[10,4,35,11,22,20],"研究學習"],
+[["旅行","旅遊","機票","行程","地圖","餐廳","導航"],[48,50,51,54,55,52,53],"旅遊規劃"],
+[["程式","開發","app","應用程式","網站","api","代理人"],[27,28,29,32,31,33],"程式開發"],
+[["照片","影片","修圖","圖片","創作","簡報"],[56,57,58,60,61,9,22],"影像創作"],
+[["購物","比價","禮物","訂閱","優惠"],[38,39,40,36,37],"購物生活"],
+[["會議","履歷","信件","郵件","文件","試算表","工作"],[8,3,1,7,35,4,6],"工作效率"],
+[["健康","健身","睡眠","運動","飲食","食譜","穿搭","房間"],[46,45,43,44,42],"居家健康"],
+[["孩子","家庭","家長","安全","詐騙","密碼","帳戶","來電"],[62,69,68,65,70,67,63],"家庭與安全"],
+[["翻譯","語言","口說"],[26,3,49],"語言學習"],
+[["信箱","gmail","日曆","代辦"],[13,16,7,36,15],"日常代辦"]
 ];
-var FEATURED_MAP={};FEATURED.forEach(function(f){FEATURED_MAP[f[0]]=f});
+var STORAGE_KEY="magiclang-profile-v1";
+var profile=null;
+function tagsFor(t){var d=CAT_TAGS[t[1]]||{u:[],t:[],l:1},o=ITEM_TAGS[t[0]]||{};return{u:o.u||d.u,t:o.t||d.t,l:(o.l!==undefined?o.l:d.l),k:o.k||""}}
+function recMap(){var m={};if(profile)profile.rec.forEach(function(r){m[r.n]=r});return m}
+function generateRec(p){
+ var goal=(p.goal||"").toLowerCase();
+ var scored=TIPS.map(function(t){
+  var tg=tagsFor(t),score=0,parts=[];
+  var mu=tg.u.filter(function(u){return p.uses.indexOf(u)>-1});
+  if(mu.length){score+=34*mu.length;parts.push("符合你的「"+mu.map(function(u){return USE_NAME[u]}).join("、")+"」用途")}
+  var mt=tg.t.filter(function(x){return p.tools.indexOf(x)>-1});
+  if(mt.length){score+=20*mt.length;parts.push("你常用 "+mt.map(function(x){return TOOL_NAME[x]}).join("、"))}
+  GOAL_HINTS.forEach(function(h){
+   if(h[1].indexOf(t[0])>-1&&h[0].some(function(w){return goal.indexOf(w)>-1})){score+=28;parts.push("與你的目標方向「"+h[2]+"」相關")}
+  });
+  var hay=(t[2]+" "+t[3]+" "+t[4]+" "+tg.k).toLowerCase(),hits=0;
+  goal.split(/[\s,，、;；/／]+/).forEach(function(w){if(w.length>=2&&hay.indexOf(w)>-1)hits++});
+  if(hits){score+=Math.min(hits*10,20);if(!parts.length)parts.push("與你寫下的目標關鍵字相關")}
+  if(p.level==="beginner"){if(tg.l===2)score-=30;else if(tg.l===0)score+=8}
+  if(p.level==="advanced"&&tg.l>=1)score+=6;
+  if(p.level==="developer"){if(t[1]==="dev")score+=22;if(tg.l===2)score+=14}
+  if(!parts.length)parts.push(p.level==="beginner"?"依你的熟悉程度，挑選容易上手的實用技巧":"與你的整體需求最接近的實用技巧");
+  return{n:t[0],score:score,reason:parts.join("；")+"。"};
+ });
+ scored.sort(function(a,b){return b.score-a.score||a.n-b.n});
+ return scored.slice(0,p.count);
+}
 var TIPS=[
 [1,"work","把粗糙筆記變成精緻有力的履歷","把你過去做過的事、成果的原始筆記，加上想應徵的職缺說明交給 Gemini，它會幫你把動詞寫得更有力、把成果量化，並讓經歷對準那個職位。","打開 Gemini 應用程式，貼上你的原始筆記與目標職缺說明，再下提示詞。","請扮演專業履歷撰寫者。用我未經整理的過去工作筆記，幫我寫成 4 點有衝擊力的履歷條列，目標職位是＿＿＿＿。每一點都用強而有力的行動動詞開頭，語氣要專業、清楚，而且符合 ATS（履歷篩選系統）的格式。",""],
 [2,"work","用語音寫文件、查信箱，雙手不用碰鍵盤","在 Gmail、Google 文件、Google Keep 裡直接用說的，就能口述草稿、從信箱撈出重點、在走動時隨手記下想法，工作與生活雜事都能免手完成。","在 Gmail、Google 文件或 Google Keep 使用語音功能，自然地說出你要寫或要找的內容。","",""],
@@ -246,7 +440,7 @@ var cardsEl=document.getElementById("cards");
 var infoEl=document.getElementById("resultinfo");
 var qEl=document.getElementById("q");
 var catTitleEl=document.getElementById("cattitle");
-function countFor(id){if(id==="featured")return FEATURED.length;return id==="all"?TIPS.length:TIPS.filter(function(t){return t[1]===id}).length}
+function countFor(id){if(id==="mine")return profile?profile.rec.length:0;return id==="all"?TIPS.length:TIPS.filter(function(t){return t[1]===id}).length}
 function renderNav(){
  nav.innerHTML="";
  CATS.forEach(function(c){
@@ -264,22 +458,25 @@ function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g
 function render(){
  renderNav();
  var q=qEl.value.trim().toLowerCase();
- var pool=activeCat==="featured"?FEATURED.map(function(f){return TIPS.filter(function(t){return t[0]===f[0]})[0]}):TIPS;
+ var rm=recMap();
+ var pool=activeCat==="mine"?(profile?profile.rec.map(function(r){return TIPS.filter(function(t){return t[0]===r.n})[0]}):[]):TIPS;
  var list=pool.filter(function(t){
-  if(activeCat!=="all"&&activeCat!=="featured"&&t[1]!==activeCat)return false;
+  if(activeCat!=="all"&&activeCat!=="mine"&&t[1]!==activeCat)return false;
   if(!q)return true;
-  var why=FEATURED_MAP[t[0]]?FEATURED_MAP[t[0]][1]+" "+FEATURED_MAP[t[0]][2]:"";
+  var why=rm[t[0]]?rm[t[0]].reason:"";
   var hay=(t[0]+" "+catName[t[1]]+" "+t[2]+" "+t[3]+" "+t[4]+" "+t[5]+" "+t[6]+" "+why).toLowerCase();
   return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1});
  });
  var scope=activeCat==="all"?"全部 70 項":catName[activeCat];
  catTitleEl.setAttribute("style",colorStyle(activeCat));
- catTitleEl.innerHTML=esc(scope)+((activeCat==="all"||activeCat==="featured")?'':'<span class="cat-count">'+list.length+' 項</span>');
- infoEl.innerHTML=q?("在「"+esc(scope)+"」中搜尋「"+esc(qEl.value.trim())+"」，符合 <strong>"+list.length+"</strong> 項。"):("目前顯示「"+esc(scope)+"」，共 <strong>"+list.length+"</strong> 項。"+(activeCat==="featured"?"這是從 70 項中精選重複顯示，先論文、後教學與開發，不計入 9 大分類加總。":""));
- if(!list.length){cardsEl.innerHTML='<div class="empty">找不到符合的技巧。<br>換個關鍵字試試，或清除搜尋、切換到「全部 70 項」。</div>';return}
+ catTitleEl.innerHTML=esc(scope)+((activeCat==="all"||activeCat==="mine")?'':'<span class="cat-count">'+list.length+' 項</span>');
+ infoEl.innerHTML=q?("在「"+esc(scope)+"」中搜尋「"+esc(qEl.value.trim())+"」，符合 <strong>"+list.length+"</strong> 項。"):("目前顯示「"+esc(scope)+"」，共 <strong>"+list.length+"</strong> 項。"+(activeCat==="mine"?"這是依你的需求編列的清單，儲存在這台裝置的瀏覽器裡。":""));
+ if(!list.length){
+  if(activeCat==="mine"&&!profile){cardsEl.innerHTML='<div class="empty">你還沒有填寫需求，所以這裡還沒有推薦清單。<br>填寫用途、目標與常用工具後，就會依你的需求編列專屬於你的版本。<br><button class="primarybtn" id="empty-start" type="button">開始填寫需求</button></div>';var es=document.getElementById("empty-start");if(es)es.addEventListener("click",function(){openForm(false)});return}
+  cardsEl.innerHTML='<div class="empty">找不到符合的技巧。<br>換個關鍵字試試，或清除搜尋、切換到「全部 70 項」。</div>';return}
  cardsEl.innerHTML=list.map(function(t){
-  var h='<article class="card" style="'+colorStyle(t[1])+'">';
-  if(activeCat==="featured"&&FEATURED_MAP[t[0]])h+='<div class="why"><span class="group">'+esc(FEATURED_MAP[t[0]][1])+'</span><b>為什麼適合你：</b>'+esc(FEATURED_MAP[t[0]][2])+'</div>';
+  var h='<article class="card" id="tip-'+t[0]+'" style="'+colorStyle(t[1])+'">';
+  if(activeCat==="mine"&&rm[t[0]])h+='<div class="reason"><b>推薦理由：</b>'+esc(rm[t[0]].reason)+'</div>';
   h+='<div class="cardhead"><div class="num">'+t[0]+'</div><div><div class="catlabel">'+esc(catName[t[1]])+'</div><h3>'+esc(t[2])+'</h3></div></div>';
   h+='<p class="sec what"><b class="tag tag-what">這是什麼／能做什麼</b>'+esc(t[3])+'</p>';
   h+='<p class="sec how"><b class="tag tag-how">怎麼用</b>'+esc(t[4])+'</p>';
@@ -298,6 +495,114 @@ function render(){
 }
 qEl.addEventListener("input",render);
 document.getElementById("clear").addEventListener("click",function(){qEl.value="";render();qEl.focus()});
+
+var introEl=document.getElementById("personal-intro");
+var formEl=document.getElementById("profile-form");
+var resultEl=document.getElementById("personal-result");
+var loadedNoteEl=document.getElementById("loaded-note");
+var summaryEl=document.getElementById("rec-summary");
+var errorEl=document.getElementById("form-error");
+var copyNoteEl=document.getElementById("copy-note");
+function buildOptions(elId,items,name,type,checkedVal){
+ var el=document.getElementById(elId);el.innerHTML="";
+ items.forEach(function(it){
+  var lab=document.createElement("label");lab.className="chip";
+  var inp=document.createElement("input");inp.type=type;inp.name=name;inp.value=it[0];
+  if(checkedVal===it[0])inp.checked=true;
+  lab.appendChild(inp);lab.appendChild(document.createTextNode(it[1]));el.appendChild(lab);
+ });
+}
+buildOptions("use-options",USES,"uses","checkbox");
+buildOptions("tool-options",TOOLS,"tools","checkbox");
+buildOptions("level-options",LEVELS,"level","radio","beginner");
+buildOptions("count-options",[[5,"5 項"],[10,"10 項"],[15,"15 項"]],"count","radio","10");
+function checkedValues(name){return Array.prototype.map.call(formEl.querySelectorAll('input[name="'+name+'"]:checked'),function(i){return i.value})}
+function setChecked(name,vals){Array.prototype.forEach.call(formEl.querySelectorAll('input[name="'+name+'"]'),function(i){i.checked=vals.indexOf(i.value)>-1})}
+function saveProfile(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(profile))}catch(e){}}
+function loadProfile(){
+ try{var raw=localStorage.getItem(STORAGE_KEY);if(!raw)return null;var p=JSON.parse(raw);
+  if(!p||!Array.isArray(p.rec)||!p.rec.length)return null;
+  p.uses=p.uses||[];p.tools=p.tools||[];p.goal=p.goal||"";p.level=p.level||"beginner";p.count=p.count||p.rec.length;
+  return p;}catch(e){return null}
+}
+function fmtTime(ts){try{return new Date(ts).toLocaleString("zh-TW",{year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
+function showResult(fromStorage){
+ introEl.hidden=true;formEl.hidden=true;resultEl.hidden=false;copyNoteEl.textContent="";
+ var desc=[];
+ if(profile.uses.length)desc.push("用途："+profile.uses.map(function(u){return USE_NAME[u]}).join("、"));
+ if(profile.goal)desc.push("目標：「"+profile.goal+"」");
+ if(profile.tools.length)desc.push("常用工具："+profile.tools.map(function(t){return TOOL_NAME[t]}).join("、"));
+ desc.push("熟悉程度："+(LEVEL_NAME[profile.level]||profile.level));
+ loadedNoteEl.textContent=(fromStorage?"已載入你上次的需求":"已依你的需求產生清單")+"（產生於 "+fmtTime(profile.createdAt)+"）｜"+desc.join("｜");
+ summaryEl.innerHTML="";
+ profile.rec.forEach(function(r,i){
+  var t=TIPS.filter(function(x){return x[0]===r.n})[0];if(!t)return;
+  var li=document.createElement("li");var b=document.createElement("button");b.type="button";
+  b.innerHTML='<span class="rnum">'+(i+1)+'. #'+t[0]+'</span><span class="rtitle">'+esc(t[2])+'</span><span class="rreason">'+esc(r.reason)+'</span>';
+  b.addEventListener("click",function(){
+   activeCat="mine";qEl.value="";render();
+   var card=document.getElementById("tip-"+t[0]);
+   if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  li.appendChild(b);summaryEl.appendChild(li);
+ });
+}
+function openForm(isModify){
+ introEl.hidden=true;resultEl.hidden=true;formEl.hidden=false;errorEl.textContent="";
+ document.getElementById("cancel-profile").hidden=!isModify;
+ if(isModify&&profile){
+  setChecked("uses",profile.uses);setChecked("tools",profile.tools);
+  setChecked("level",[profile.level]);setChecked("count",[String(profile.count)]);
+  document.getElementById("goal").value=profile.goal;
+ }
+ document.getElementById("personal").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("start-profile").addEventListener("click",function(){openForm(false)});
+document.getElementById("modify-profile").addEventListener("click",function(){openForm(true)});
+document.getElementById("cancel-profile").addEventListener("click",function(){if(profile)showResult(false);else{formEl.hidden=true;introEl.hidden=false}});
+formEl.addEventListener("submit",function(ev){
+ ev.preventDefault();
+ var uses=checkedValues("uses"),tools=checkedValues("tools");
+ var goal=document.getElementById("goal").value.trim();
+ if(!uses.length&&!tools.length&&!goal){errorEl.textContent="請至少選一個主要用途或常用工具，或寫下想達成的目標，我們才能依你的需求推薦。";return}
+ errorEl.textContent="";
+ profile={uses:uses,tools:tools,goal:goal,
+  level:(checkedValues("level")[0]||"beginner"),
+  count:parseInt(checkedValues("count")[0]||"10",10),
+  createdAt:Date.now()};
+ profile.rec=generateRec(profile);
+ saveProfile();showResult(false);
+ activeCat="mine";qEl.value="";render();
+ catTitleEl.scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("regenerate-profile").addEventListener("click",function(){
+ if(!profile)return;
+ profile.rec=generateRec(profile);profile.createdAt=Date.now();
+ saveProfile();showResult(false);activeCat="mine";render();
+});
+document.getElementById("clear-profile").addEventListener("click",function(){
+ try{localStorage.removeItem(STORAGE_KEY)}catch(e){}
+ profile=null;formEl.reset();
+ setChecked("level",["beginner"]);setChecked("count",["10"]);
+ document.getElementById("goal").value="";
+ resultEl.hidden=true;formEl.hidden=true;introEl.hidden=false;
+ activeCat="all";qEl.value="";render();
+});
+document.getElementById("copy-list").addEventListener("click",function(){
+ if(!profile)return;
+ var lines=["我的 Google 2026 AI 技巧推薦清單（"+fmtTime(profile.createdAt)+"）"];
+ profile.rec.forEach(function(r,i){
+  var t=TIPS.filter(function(x){return x[0]===r.n})[0];if(!t)return;
+  lines.push((i+1)+". #"+t[0]+" "+t[2]+"｜"+r.reason);
+ });
+ var text=lines.join("\n");
+ function done(){copyNoteEl.textContent="已複製你的清單，可以貼到筆記裡了。"}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback()})}else{fallback()}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){copyNoteEl.textContent="複製失敗，請長按選取清單文字。"}document.body.removeChild(ta)}
+});
+profile=loadProfile();
+if(profile){showResult(true);activeCat="mine"}
+
 render();
 </script>
 </body>
