@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Google 2026 AI 技巧整理</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#070812;--panel:rgba(27,29,47,.86);--line:rgba(254,240,214,.16);--text:#f3ead9;--body:#ece1cd;--muted:#e9dfd2;--secondary:#aeb8d6;--soft:#aeb8d6;--cream:#fef3c7;--peach:#fed7aa;--mint:#bbf7d0;--sky:#bae6fd;--title-a:#fef08a;--title-b:#fdba74;--card-title:#fbbf24;--label-what:#6ee7b7;--label-how:#7dd3fc;--label-prompt:#c4b5fd;--label-limit:#fda4af;--label-why:#fde68a;--prompt-text:#d9f99d;--link:#22d3ee}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--text);background:radial-gradient(900px 600px at 85% -10%,rgba(139,92,246,.30),transparent 60%),radial-gradient(800px 550px at -10% 20%,rgba(56,150,200,.26),transparent 60%),linear-gradient(160deg,#05060f 0%,#0c1128 45%,#19122e 100%);min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--link);font-weight:700;text-underline-offset:3px}
+button,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 56px}
+.hero{padding:10px 4px 22px}
+.hero .kicker{color:var(--label-what);font-weight:700;letter-spacing:.08em;font-size:.85rem}
+.hero h1{font-size:clamp(1.9rem,4.5vw,3.1rem);line-height:1.2;margin:.35em 0 .4em;color:var(--title-a);background:linear-gradient(92deg,var(--title-a) 0%,#fde68a 45%,var(--title-b) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--body);line-height:1.8;max-width:860px;margin:0}
+.hero .src{margin-top:14px;font-size:.92rem;color:var(--secondary)}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px;align-items:start}
+.layout>*{min-width:0}
+aside{position:sticky;top:18px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(10px)}
+aside h2{font-size:1.05rem;margin:0 0 12px;color:var(--label-how)}
+.asidenote{color:var(--secondary);font-size:.85rem;line-height:1.7;margin:12px 2px 0}
+.catnav{display:flex;flex-direction:column;gap:8px}
+.catbtn{--c:#e2e8f0;--rgb:226,232,240;--ink:#1e293b;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(var(--rgb),.12);color:var(--c);border:1px solid rgba(var(--rgb),.38);border-radius:14px;padding:11px 13px;line-height:1.45;font-weight:600}
+.catbtn:hover{background:rgba(var(--rgb),.22);border-color:rgba(var(--rgb),.65)}
+.catbtn.active{background:var(--c);color:var(--ink);border-color:var(--c)}
+.count{flex:none;background:rgba(var(--rgb),.20);color:var(--c);border-radius:999px;padding:2px 9px;font-size:.82rem;font-weight:700}
+.catbtn.active .count{background:rgba(0,0,0,.14);color:var(--ink)}
+.searchbox{margin-bottom:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.searchbox label{display:block;font-weight:800;margin-bottom:9px;color:var(--label-prompt);font-size:1.05rem}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}
+.searchrow input{flex:1 1 260px;min-height:46px;border-radius:13px;border:1px solid rgba(186,230,253,.45);background:rgba(10,14,30,.72);color:#fff7e8;padding:10px 14px;font-size:1rem}
+.searchrow input::placeholder{color:var(--secondary)}
+.clearbtn{border-radius:13px;border:1px solid var(--mint);background:var(--mint);color:#052e16;padding:10px 16px;font-weight:700}
+.clearbtn:hover{background:#dcfce7}
+.resultinfo{color:var(--secondary);margin:12px 2px 0;line-height:1.6}
+.resultinfo strong{color:var(--title-a);font-size:1.08em}
+.cat-title{--bright:#fde68a;margin:4px 2px 14px;font-size:clamp(1.45rem,3vw,2rem);line-height:1.35;color:var(--bright);letter-spacing:.01em}
+.cat-title .cat-count{color:var(--secondary);font-size:.58em;font-weight:700;margin-left:10px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:1fr;gap:16px}
+.card{--c:#e2e8f0;--rgb:226,232,240;--ink:#1e293b;background:var(--panel);border:1px solid rgba(var(--rgb),.34);border-radius:20px;padding:20px 22px;backdrop-filter:blur(10px)}
+.why{background:var(--cream);color:#451a03;border-radius:14px;padding:12px 15px;line-height:1.75;margin-bottom:16px}
+.why .group{display:inline-block;background:#451a03;color:var(--cream);border-radius:999px;padding:1px 10px;font-size:.82rem;font-weight:800;margin-right:8px;vertical-align:2px}
+.why b{color:#9a3412}
+.cardhead{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:1.05rem;background:var(--c);color:var(--ink)}
+.card h3{margin:2px 0 4px;font-size:1.28rem;font-weight:800;line-height:1.45;color:var(--card-title)}
+.catlabel{color:var(--secondary);font-size:.84rem;font-weight:700;letter-spacing:.04em}
+.card p{line-height:1.85;margin:10px 0 0}
+.card p{color:var(--body)}
+.tag{display:inline-block;border-radius:999px;padding:1px 11px;margin-right:9px;font-size:.88em;font-weight:800;line-height:1.65;vertical-align:1px;white-space:nowrap}
+.tag-what{color:var(--label-what);background:rgba(110,231,183,.14);box-shadow:inset 0 0 0 1px rgba(110,231,183,.45)}
+.tag-how{color:var(--label-how);background:rgba(125,211,252,.14);box-shadow:inset 0 0 0 1px rgba(125,211,252,.45)}
+.tag-limit{color:var(--label-limit);background:rgba(253,164,175,.14);box-shadow:inset 0 0 0 1px rgba(253,164,175,.5)}
+.prompt{margin-top:14px;background:rgba(76,29,149,.28);border:1px solid rgba(196,181,253,.55);border-radius:15px;padding:14px 16px}
+.prompt .plabel{display:inline-block;color:var(--label-prompt);background:rgba(196,181,253,.16);box-shadow:inset 0 0 0 1px rgba(196,181,253,.5);border-radius:999px;padding:1px 11px;font-weight:800;font-size:.88rem;margin-bottom:9px}
+.prompt p{margin:0;color:var(--prompt-text)}
+.copybtn{margin-top:11px;border-radius:11px;border:1px solid var(--label-prompt);background:var(--label-prompt);color:#2e1065;padding:8px 15px;font-weight:800}
+.copybtn:hover{filter:brightness(1.07)}
+.limit{margin-top:13px;background:rgba(136,19,55,.22);border:1px solid rgba(253,164,175,.5);border-radius:13px;padding:11px 14px;color:#ffe4e6;line-height:1.75;font-size:.94rem}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:20px;padding:34px 22px;text-align:center;color:var(--muted);line-height:1.8}
+footer{color:var(--secondary);line-height:1.8;font-size:.92rem;margin-top:28px;padding:0 4px}
+@media(max-width:860px){
+ .wrap{padding:20px 14px 48px}
+ .layout{grid-template-columns:minmax(0,1fr)}
+ aside{position:static;padding:14px}
+ .catnav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+ .catbtn{width:auto;flex:0 0 auto;white-space:nowrap}
+ .card{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="kicker">GOOGLE 官方部落格 · 2026 年精選</div>
+<h1>Google 2026 年 70 個 AI 技巧與提示詞</h1>
+<p>這是 Google 在 2026 年分享的 Gemini、搜尋 AI 模式、Ask Maps、Chrome 裡的 Gemini 等工具用法精選。左邊依用途分類，右邊把每一項翻成容易懂的中文：先說它能做什麼，再說怎麼用；原文有給提示詞範例的附上中文版可直接複製，有裝置、方案、地區或期限限制的也一併保留。</p>
+<p class="src">來源：Google 官方部落格《Google’s 70 best AI tips and prompts of 2026》，發布日期 2026-12-21。<a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" target="_blank" rel="noopener">閱讀原文</a></p>
+</header>
+<div class="layout">
+<aside>
+<h2>依用途分類</h2>
+<nav class="catnav" id="catnav" aria-label="技巧分類"></nav>
+<p class="asidenote">「優先試用 10 項」是從 70 項中精選重複顯示，不計入 9 大分類加總的 70 項。</p>
+</aside>
+<main>
+<section class="searchbox">
+<label for="q">搜尋技巧</label>
+<div class="searchrow">
+<input id="q" type="search" placeholder="輸入關鍵字，例如：會議、旅遊、照片、提示詞…" autocomplete="off">
+<button class="clearbtn" id="clear" type="button">清除搜尋</button>
+</div>
+<p class="resultinfo" id="resultinfo" aria-live="polite"></p>
+</section>
+<h2 class="cat-title" id="cattitle"></h2>
+<section class="cards" id="cards"></section>
+</main>
+</div>
+<footer>整理說明：共 70 項，編號與原文相同，每項只歸入一個分類。部分功能可能需要特定裝置、訂閱方案、地區或語言支援，請以各項下方「注意限制」與 Google 官方說明為準。</footer>
+</div>
+<script>
+var CATS=[
+{id:"featured",name:"★ 優先試用 10 項（教學與論文）"},
+{id:"all",name:"全部 70 項"},
+{id:"work",name:"工作與生產力"},
+{id:"assistant",name:"Gemini 個人助理與日常代辦"},
+{id:"learn",name:"搜尋與學習"},
+{id:"dev",name:"開發與創作工具"},
+{id:"shop",name:"個人化與購物生活"},
+{id:"home",name:"居家／穿搭／健康娛樂"},
+{id:"travel",name:"旅遊與地圖"},
+{id:"photo",name:"照片與影像創作"},
+{id:"safe",name:"安全與家庭管理"}
+];
+
+var CATCOLORS={
+featured:{c:"#fde68a",rgb:"253,230,138",ink:"#451a03",bright:"#facc15"},
+all:{c:"#e7e5e4",rgb:"231,229,228",ink:"#292524",bright:"#ffffff"},
+work:{c:"#fed7aa",rgb:"254,215,170",ink:"#431407",bright:"#fb923c"},
+assistant:{c:"#fbcfe8",rgb:"251,207,232",ink:"#500724",bright:"#f472b6"},
+learn:{c:"#bbf7d0",rgb:"187,247,208",ink:"#052e16",bright:"#4ade80"},
+dev:{c:"#ddd6fe",rgb:"221,214,254",ink:"#2e1065",bright:"#a78bfa"},
+shop:{c:"#fecdd3",rgb:"254,205,211",ink:"#4c0519",bright:"#fb7185"},
+home:{c:"#99f6e4",rgb:"153,246,228",ink:"#042f2e",bright:"#2dd4bf"},
+travel:{c:"#a5f3fc",rgb:"165,243,252",ink:"#083344",bright:"#22d3ee"},
+photo:{c:"#f5d0fe",rgb:"245,208,254",ink:"#4a044e",bright:"#e879f9"},
+safe:{c:"#bfdbfe",rgb:"191,219,254",ink:"#172554",bright:"#60a5fa"}
+};
+function colorStyle(id){var k=CATCOLORS[id]||CATCOLORS.all;return "--c:"+k.c+";--rgb:"+k.rgb+";--ink:"+k.ink+";--bright:"+(k.bright||k.c)}
+var FEATURED=[
+[10,"論文優先","你的博士論文以 Gemini 為主，先用筆記本把竹竹苗選校機制、文獻與模擬想法集中在同一個專案脈絡，後續追問不用每次重貼背景。"],
+[11,"論文優先","你同時用 ChatGPT、Claude、Perplexity 輔助，把舊對話與偏好帶進 Gemini，整合多個 AI 的討論時不用從零交代。"],
+[4,"論文優先","竹竹苗選校資料表需要查證學校與招生資訊，一次填多格又附網頁引用，方便逐格核對來源、減少手抄錯誤。"],
+[32,"論文優先","讀論文 PDF 或試算表時只取需要的頁、分頁與儲存格，脈絡更聚焦，也避免整份檔案塞爆對話。"],
+[35,"論文優先","查文獻或學校網頁時不用切換視窗，側邊欄就能摘要長文、並排比較不同分頁的說法。"],
+[20,"教學與開發","把國中數學講義變成測驗、閃卡或計算工具，課堂形成性評量可以先快速做原型，再依學生反應調整。"],
+[22,"教學與開發","把教材來源轉成簡報與影片概覽，備課或讓學生課前預習、課後複習，都多一種呈現方式。"],
+[23,"教學與開發","數學與科學概念用可旋轉的互動模型呈現，學生能自己操作觀察，比只看靜態圖更容易理解變化。"],
+[28,"教學與開發","「數勇者の試煉」的新玩法或介面先手繪草圖，拍照就能變成可操作原型，快速驗證想法再正式開發。"],
+[27,"教學與開發","遊戲開發、測試與重構可交給代理人平行處理，你只需審查結果，適合把時間留給教學設計與論文。"]
+];
+var FEATURED_MAP={};FEATURED.forEach(function(f){FEATURED_MAP[f[0]]=f});
+var TIPS=[
+[1,"work","把粗糙筆記變成精緻有力的履歷","把你過去做過的事、成果的原始筆記，加上想應徵的職缺說明交給 Gemini，它會幫你把動詞寫得更有力、把成果量化，並讓經歷對準那個職位。","打開 Gemini 應用程式，貼上你的原始筆記與目標職缺說明，再下提示詞。","請扮演專業履歷撰寫者。用我未經整理的過去工作筆記，幫我寫成 4 點有衝擊力的履歷條列，目標職位是＿＿＿＿。每一點都用強而有力的行動動詞開頭，語氣要專業、清楚，而且符合 ATS（履歷篩選系統）的格式。",""],
+[2,"work","用語音寫文件、查信箱，雙手不用碰鍵盤","在 Gmail、Google 文件、Google Keep 裡直接用說的，就能口述草稿、從信箱撈出重點、在走動時隨手記下想法，工作與生活雜事都能免手完成。","在 Gmail、Google 文件或 Google Keep 使用語音功能，自然地說出你要寫或要找的內容。","",""],
+[3,"work","Google Meet 即時語音翻譯，支援 63 種語言","Meet 通話時由 Gemini 4 Live Translate 即時翻譯語音，63 種語言任意組合都能互譯，一對一或團隊會議都可以。每位參加者能自己開啟翻譯語音與字幕，不會打擾其他人。","在 Google Meet 通話中，點幾下開啟翻譯語音與字幕，選你偏好的語言即可。","","支援 63 種語言的任意組合；一對一與團隊會議皆可。"],
+[4,"work","Google 試算表一次填 3,000 格，還附網路出處","在試算表用「Fill with Gemini」與 =AI 函式，一次請求最多填入、分類或查證 3,000 個儲存格，每格還附可點開的網路來源引用，方便快速核對事實。","打開 Google 試算表，使用 Fill with Gemini 或輸入 =AI 函式，指定要填的範圍與需求。","","每次請求上限 3,000 個儲存格。"],
+[5,"work","在 Google 文件與雲端硬碟直接編輯 Markdown","Markdown（.md）是 AI 提示詞與技術文件常用的格式。現在不用轉檔，就能在 Google 文件與雲端硬碟原生預覽、編輯、共同協作 Markdown 檔案，還有即時留言、版本紀錄與渲染預覽。","把 .md 檔案放在 Google 雲端硬碟，用 Google 文件開啟即可編輯與協作。","",""],
+[6,"work","把常用提示詞存成 Chrome 一鍵 Skills","不想在每個網頁重打同一段提示詞？桌面版 Chrome 的 Skills 可以把你喜歡的提示詞從 Gemini in Chrome 對話紀錄存起來，或從內建 Skills 庫挑一個，之後打斜線（/）或點加號（+）就能重跑。例如在食譜頁算蛋白質營養素，或一鍵並排比較多個購物分頁的規格。","在桌面版 Chrome 的 Gemini 對話中儲存提示詞為 Skill，或從內建庫選用；使用時輸入 / 或點 +。","","限桌面版 Chrome。"],
+[7,"work","用白話搜尋 Gmail，長信串一鍵摘要","不用再想關鍵字，直接在 Gmail 搜尋列用自然語言問問題，就能得到信件的 AI 摘要（AI Overviews）；很長的信件串也能產生 AI 摘要快速看懂。","在 Gmail 搜尋列直接打你的問題；開啟長信串時查看 AI 摘要。","","長信串摘要提供給個人 Gmail 帳戶。"],
+[8,"work","Meet 快速筆記與一鍵後續追蹤，開會更快收尾","Meet 的「幫我做筆記」現在預設產生精簡一頁的 Quick notes，抓住重要決策與下一步（完整逐字稿仍存在文件分頁）。通話結束畫面還能一鍵草擬追蹤信、把待辦事項同步到 Google Tasks。","在 Google Meet 開啟「幫我做筆記」；通話後在結束畫面透過 Workspace Studio 產生追蹤信與待辦。","","完整逐字稿仍保存在文件分頁中。"],
+[9,"dev","Google Vids 用 Omni 1.2 產生更長、更高品質的 AI 影片","Google Vids 內建 Gemini Omni 1.2 Flash，能產生更長、品質更高的 AI 影片片段，支援精準編輯與 1080p 放大。","打開 Google Vids，用 AI 產生影片片段並進行編輯。","","即日起至 2027-01-31，任何 Google 帳戶每月可產生的 AI 影片從 4 支提高到 25 支（約 6 倍）。"],
+[10,"work","Gemini 筆記本：專案、檔案、對話集中管理","為一門課、找工作或一趟旅行建立專屬空間：把過去對話移進來、加入 PDF 與讀書筆記、設定自訂指示，讓專案脈絡與網路搜尋都放在同一個地方。","在 Gemini 應用程式側邊欄點「新增筆記本」，再加入對話、檔案與自訂指示。","",""],
+[11,"assistant","換到 Gemini 時，把舊 AI 的對話與偏好一起帶過來","如果你剛開始用 Gemini，可以把原本 AI 助理的對話紀錄帶過來，不用從零開始，Gemini 能接著你之前的使用習慣。","到 Gemini 的匯入設定，把內建的偏好提示詞複製到你原本的 AI 助理，再上傳匯出的 ZIP 壓縮檔。","","需要上傳舊助理匯出的 ZIP 檔案。"],
+[12,"assistant","Gemini Live：看見什麼，就能幫什麼","把手機鏡頭對準需要幫忙的東西，例如複雜說明書或閃爍的錯誤代碼，Gemini 會一步步教你；也可以分享螢幕，請它幫忙看懂難用的應用程式。它還能實際動手：把店裡掃到的商品做成願望清單，或把線上比較的產品整理成 Google 文件／試算表，掛斷後繼續處理，完成時通知你查看。","在 Gemini 應用程式點 Live 圖示，選相機或分享螢幕，再開口提問。","","文件整理會在掛斷後繼續，完成時發送通知。"],
+[13,"assistant","Gemini Live 用語音彙報今天行程、整理信箱","用說的就能聽到 Gmail 與日曆最重要的更新摘要；也能免手搜尋、摘要、加星號、封存或刪除信件。","在 Gemini Live 直接開口問。","今天有哪些信件和行程是我需要知道的？／孩子學校今天有寄緊急信件來嗎？",""],
+[14,"assistant","在 Pixel 主畫面自訂專屬小工具","想要一個專門追蹤 2027 年目標的小工具？Pixel 使用者點幾下就能建立，例如每月支出追蹤、旅行倒數，或會提醒里程碑、記錄每週進度的目標追蹤器。","長按 Pixel 主畫面，點「小工具」再點「建立」，描述你想要的小工具。","","限 Pixel 手機。"],
+[15,"assistant","Gemini in Chrome 自動瀏覽，代辦多步驟網路任務","把麻煩的瀏覽器雜事交出去，例如訂活動停車位、更新定期網路訂單、安排度假後勤。遇到敏感步驟時，它會先請你確認，你仍保有控制權。","在 Chrome 的 Gemini 中啟用 auto browse（自動瀏覽），交代要辦的任務。","","敏感步驟會先徵求你的確認才完成。"],
+[16,"assistant","新的 Gemini 代理人，陪你處理一整天的事","在 Gemini 應用程式左側選單選新的「Agent（代理人）」分頁，把快速問題、進行中的計畫、背景代辦都放在同一段連續對話裡。它能把截止日期放上 Google 日曆、在 Gmail 先草擬回覆，或讓你一早看到信箱與日曆的重點彙報；隨時可在 Activity 查看進度，重要動作可用語音或一鍵核准。","打開 Gemini 應用程式，從左側選單進入 Agent 分頁，交代你要處理的事。","","重要動作需要你語音或一鍵核准。"],
+[17,"assistant","Pixel 上的 Rambler：語音輸入自動修乾淨","回覆簡訊或信件時自然地說，Rambler 會自動去掉「嗯」之類的贅字，把想法整理成俐落、可以直接送出、也更好讀的訊息。","在支援裝置上回覆訊息或信件時使用 Rambler 語音輸入。","","屬於 Gemini Intelligence，限 Pixel 10、Pixel 11 與 motorola signature 27。"],
+[18,"learn","Search Live：用聊的問搜尋，還能開相機","和搜尋即時語音對話，開啟相機讓它看你正在看的東西。聊的同時，操作步驟、附近店家清單等重點與網路連結會出現在螢幕上。","在 Android 或 iOS 的 Google 應用程式，點搜尋列下方的 Live 圖示，開始語音對話；需要時開啟相機。","","需使用 Android 或 iOS 的 Google 應用程式。"],
+[19,"learn","請搜尋幫你盯著在意的主題，有新消息就通知","告訴 AI 模式你想找什麼——難搶的票一開賣、週末新活動、降價資訊——搜尋會持續幫你在各網站、論壇、零售商之間查看；有新資訊時，Google 應用程式會跳出提醒並附上連結，讓你接著行動。","在搜尋的 AI 模式中，明確告訴它要幫你留意什麼。","","提醒會出現在 Google 應用程式中。"],
+[20,"learn","Gemini Canvas：做測驗、價格計算器、精美文件","Canvas 是聊天旁邊的互動工作區：把課堂 PDF 變成單字卡、把試算表變成價格計算器或追蹤表，或圈選文字即時調整語氣。","在 Gemini 應用程式開啟對話，選 Canvas，再請它處理你的資料。","把我的講課筆記變成一份選擇題測驗。",""],
+[21,"learn","Gemini Notebook 行動錄音，隨走隨記筆記","原本就能拍照上傳手寫筆記、學習單等教材；現在行動版應用程式多了錄音功能，可以錄下講課內容或隨時記錄想法。筆記就放在來源旁邊，之後隨時能對話、引用、延伸創作，也能持續編輯。","在 Gemini Notebook 行動版應用程式使用錄音功能，錄下講課或想法。","","錄音功能在行動版應用程式中。"],
+[22,"learn","Gemini Notebook 共同創作簡報與影片概覽","請它把你上傳的來源資料變成簡報或有旁白的影片概覽，產生前還能先檢視、編輯大綱與視覺風格。","在 Gemini Notebook 上傳來源，請它轉成簡報或影片概覽，先調整大綱與風格再產生。","",""],
+[23,"learn","用互動 3D 模型與模擬看懂複雜概念","想看月相怎麼變化、還能旋轉的動畫？請 Gemini 把難懂的想法視覺化，例如可旋轉的分子或物理模擬，直接在對話裡變成互動模型。","在 Gemini 對話中，請它把概念做成互動模型或模擬。","請把月相變化做成可以旋轉的互動動畫，讓我看懂原理。",""],
+[24,"learn","在搜尋裡出題考自己，任何科目都可以","搜尋能建立互動練習測驗，每題都有解說，連 SAT 這類標準化考試也能準備。","直接在搜尋輸入你的需求。","建立一份測驗，用最常考的單字幫我準備 SAT。",""],
+[25,"learn","圈選搜尋一次問畫面上的好幾樣東西","在 Android 手機畫面上圈選多個物件，一次問一個關於全部的問題。","在 Android 手機上用 Circle to Search（圈選搜尋）圈住多個物件，再提問。","這些魚分別是什麼？牠們如何共存？","限 Android 手機。"],
+[26,"learn","用 Google 翻譯學新語言、練口說","翻譯應用程式能依你的程度與目標，量身打造互動聽力與口說練習；點餐或在國外聊天前，還能先練發音，AI 會分析你的語音並即時給回饋，讓你正式開口前先練好。","在 Google 翻譯應用程式點「練習」，設定程度與目標；發音練習在 Android 版翻譯應用程式中使用。","","發音練習目前在美國與印度提供，支援英文、西班牙文與印地文。"],
+[27,"dev","Google Antigravity 跑程式、測試與多代理人工作流程","用新的 Gemini 模型在桌面應用程式與命令列介面（CLI）開發。符合資格的方案可用 Remote Agents 在雲端虛擬機獨立執行：啟動重構或新功能後，從手機或桌面瀏覽器非同步查看進度，回來時測試已通過、Pull Request 已備好等你審查。任務太大時，用 /swarm 協調多個代理人在隔離工作區平行作業，避免編輯互相衝突。","開啟 Google Antigravity 桌面版或 CLI 交辦任務；大型任務輸入 /swarm。","","Remote Agents 限符合資格的方案。"],
+[28,"dev","手繪草圖變成能用的應用程式（Gemini Canvas）","紙上畫的構想可以變成互動網頁應用程式：先在紙上畫出習慣追蹤器、預算工具或遊戲板，拍照上傳到 Gemini，選 Canvas 就能得到高品質預覽，還能在 Canvas 裡即時改顏色或功能。","拍照上傳草圖到 Gemini 應用程式，選 Canvas 並下提示詞。","你可以把這個應用程式寫出來嗎？",""],
+[29,"dev","在 Google AI Studio 做網頁或原生 Android 應用程式","用最新 Gemini 模型把提示詞變成可上線的應用程式；透過內建 Firebase 整合加入資料庫與登入驗證，網頁應用程式還能做多人體驗或直接連接 Google Workspace。也能用 Kotlin 與 Jetpack Compose 開發原生 Android 應用程式，在瀏覽器裡的 Android 模擬器預覽，不需要本機環境。","打開 Google AI Studio，用提示詞描述你要做的應用程式。","","符合資格的新開發者可免費把網頁應用程式部署到 Google Cloud。"],
+[30,"dev","Project Genie：用文字或照片創造可探索的互動世界","用簡短、具感官描述的提示詞，或上傳自己的照片，先用 Nano Banana 3 預覽並微調世界與角色，再以第一人稱或第三人稱即時探索。","在 Project Genie 輸入描述或上傳照片，調整後開始探索。","創造一個有很多珊瑚的海底場景，我的角色是一條金魚。",""],
+[31,"dev","Gemini Docs MCP 與 Agent Skills 讓程式代理人更準","程式代理人可能因訓練資料有截止日期而寫出過時的 Gemini API 程式碼。Gemini Docs MCP 伺服器把代理人連到即時的 Gemini API 文件（含最新 SDK 與模型資訊），Agent Skills 則提供最佳實務指示，引導它用最新的 SDK 寫法。Google 2026 年 4 月的評估顯示，兩者合用通過率達 96.3%，每個正確答案用的 token 減少 63%。","到 Gemini API 文件中，依說明同時設定 MCP 與 Skills。","","數據來自 Google 2026 年 4 月評估，與單純提示詞相比。"],
+[32,"dev","Gemini API 檔案切片：只要需要的部分就好","在 Google AI Studio 與 Google Cloud 的 Gemini 平台，可把 PDF、Office 與 OpenDocument 檔案（文件、簡報、試算表）、音訊、影片直接傳給 Gemini API，只要求需要的頁面、試算表分頁與儲存格、媒體片段與內容圖層。這樣脈絡更聚焦，計費也只算 Gemini 實際查看的部分；原生檔案切片支援最新 Gemini 模型。","透過 Gemini API 傳送檔案時，使用檔案切片控制指定要處理的範圍。","","支援最新 Gemini 模型；計費只計算實際查看的部分。"],
+[33,"dev","Gemma 4 開放模型，在自己的硬體離線執行","Gemma 4 以 Apache 2.0 授權釋出，支援離線寫程式、複雜邏輯與代理人工作流程。E2B 與 E4B 可在手機、Raspberry Pi 等邊緣裝置離線執行；12B 可在具 16 GB VRAM 或統一記憶體的筆電本機執行；量化版 26B MoE 與 31B 可在消費級 GPU 原生執行，驅動程式編輯器與程式助理。可從 Hugging Face、Kaggle 或 Ollama 取得模型，用 Google Colab、Google Cloud 的 Gemini 平台或電競 GPU 訓練與調整。","從 Hugging Face、Kaggle 或 Ollama 下載模型，在自己的裝置上執行。","","12B 需要 16 GB VRAM 或統一記憶體；授權為 Apache 2.0。"],
+[34,"shop","把 Wallet、雲端硬碟、相簿連到個人化智慧","選擇加入並連接 Google Wallet、雲端硬碟與相簿到 Gemini 應用程式或 AI 模式的 Personal Intelligence（個人化智慧）後，回答會更貼近你個人，例如個人化財務協助，或把散落的雲端文件整理起來報稅。","在 Gemini 應用程式或 AI 模式中，選擇加入並連接 Wallet、雲端硬碟與相簿。","","需要你主動選擇加入（opt in）才會連接。"],
+[35,"work","Gemini in Chrome 不切換視窗就能摘要報告、比較分頁","點 Chrome 工具列的「詢問 Gemini」圖示開啟側邊欄，在正在讀的網站旁邊拆解密集頁面、比較產品、解釋術語。可以請它摘要長篇操作說明的重點步驟，或清楚列出退貨政策的所有費用與期限。","在 Chrome 點工具列的 Ask Gemini 圖示，在側邊欄提問。","摘要這頁操作說明的主要步驟。／列出這份退貨政策的所有費用與期限。",""],
+[36,"shop","用 Gemini in Gmail 找出忘記的訂閱","請 Gmail 側邊欄的 Gemini 找出自動向你收費的服務，盤點那些默默續訂的訂閱。","打開 Gmail 側邊欄的 Gemini，下提示詞。","找出我 Gmail 裡過去 6 個月所有定期訂閱的收據，列出服務、每月費用與下次續訂日期。",""],
+[37,"shop","逛二手店時用 Google Lens 查復古好物","逛古著、二手店時，用 Lens 拍下二手衣物，問它年代、設計師背景，也能查常見價格或找穿搭靈感，當場就有答案。","在 Google 應用程式點 Lens 圖示，拍下二手物品後提問。","這件毛衣是哪個年代的？／可以多告訴我這位設計師的事嗎？",""],
+[38,"shop","在 Gemini 用嚴格預算腦力激盪個人化禮物","提供對方的簡單描述、兩三個興趣與明確的金額上限，Gemini 就會跳過制式清單，給出具體的禮物想法。","在 Gemini 描述收禮者與預算上限，下提示詞。","給我 5 個 100 美元以內、適合什麼都有的戶外派爸爸的創意禮物想法，再給我 5 個 100 美元以內、適合喜歡園藝與溫馨週末的媽媽的貼心禮物想法。",""],
+[39,"shop","Universal Cart 跨商店追蹤願望清單、優惠碼與卡片優惠","把不同零售商看中的商品存進 Google 的 Universal Cart（通用購物車），就能收到降價與補貨提醒，也能看到商家優惠碼。結帳前還能用 Google Wallet 挑優惠最好的付款卡，再用 Google Pay 或在零售商網站結帳。","在 Google 把各商店商品加入 Universal Cart，開啟提醒，結帳前用 Wallet 選卡。","",""],
+[40,"shop","Price Insights 跨商店比價、追蹤優惠提醒","點 Google 上的任何產品查看價格洞察，它會比較各零售商價格，並告訴你今天的價格是低、一般還是高；之後可選「追蹤價格」，或請 Google 在特價時通知你，不用苦等（甚至錯過）電子郵件通知。","在 Google 點產品查看 Price Insights，選「追蹤價格」或請 Google 通知特價。","",""],
+[41,"home","Gemini for Home 連續對話，不用一直喊 Hey Google","在 Google Home 應用程式開啟 Continued Conversation（連續對話）後，Gemini for Home 會記住對話脈絡，追問時不用重複喊「Hey Google」，還會過濾背景雜音，家中每個人、支援的語言都能用。","在 Google Home 應用程式開啟 Continued Conversation，直接連續提問。","Hey Google，今天有什麼新聞？接著問：多告訴我第二則新聞。","支援的語言依地區與裝置而定。"],
+[42,"home","一張照片刷新房間佈置（AI 模式）","上傳房間照片，請 AI 依你的空間與風格建議家具、油漆顏色或佈局調整。","在搜尋開啟 AI 模式，上傳房間照片並提問。","以我的客廳來看，你會推薦什麼樣的沙發？牆面寬 84 英吋。",""],
+[43,"home","Gemini 當個人造型師，預覽整套穿搭","上傳自己的照片加上看中的衣物截圖，Gemini 會在購買前先讓你看到整套穿搭效果，還能微調，例如請它把上衣換成別的顏色。","在 Gemini 應用程式上傳你的照片與衣物截圖，請它合成整套穿搭。","",""],
+[44,"home","Google 相簿數位衣櫥，虛擬試穿","Google 相簿會自動把過去照片裡的衣服整理成有條理的衣櫥收藏；可依類別（上衣、下身、飾品）篩選，把單品混搭成場合靈感板，穿出門前點「試穿」先虛擬預覽。","打開 Google 相簿的衣櫥收藏，篩選、混搭後點「Try it on（試穿）」。","","衣服由相簿從你的過去照片自動整理。"],
+[45,"home","廚房緊急替換食材、剩菜即時變新菜","煮到一半手忙腳亂？問 Gemini 快速的食材替換（高湯、雞蛋、酪乳），或把剩菜變成快速晚餐。","直接問 Gemini，或下提示詞。","我冰箱裡有剩下的［食材 1］、［食材 2］和［食材 3］。給我 3 道用這些食材、30 分鐘內能完成、大家都喜歡的簡單食譜。",""],
+[46,"home","Google Health Coach 個人化健身、睡眠與健康建議","在 Google Health 應用程式中，Health Coach 會依你的目標、日常作息、器材與傷勢調整建議，計畫有變時也會跟著調整。有 Google Health Premium 訂閱時，還能得到健身、睡眠、營養與週期追蹤的主動洞察、彈性的每週訓練計畫，或隨時點「詢問教練」取得建議。","在 Google Health 應用程式使用 Health Coach，或點「Ask Coach（詢問教練）」。","","主動洞察等進階功能需 Google Health Premium 訂閱；支援 Pixel Watch 與 Fitbit 裝置，也可連接第三方裝置。"],
+[47,"home","依心情整理 YouTube 動態，用 Ask YouTube 與 Ask Music 找片找歌","用依心情打造的自訂動態讓 YouTube 首頁更像你，用 Ask YouTube 即時取得推薦，用 Ask Music 發現新歌；Ask YouTube 還能用 Podcast Lineup 製作每週精選 Podcast 摘要。","在 YouTube 使用自訂動態、Ask YouTube 與 Ask Music。","",""],
+[48,"travel","Canvas in AI Mode：把腦中想法變成客製旅行行程","把理想旅程一股腦說出來（誰同行、預算、步調、寵物友善停靠點），Canvas 側邊欄就會產生含航班、飯店與每日停靠點的行程草案，再用追問慢慢調整。細節給得越多，行程越具體；細節不多也沒關係，不管是五天健行背包之旅的明確山徑，還是海邊週末小旅行需要建議，AI 模式都能規劃。","在搜尋開啟 AI 模式，從加號（+）選單選 Canvas，描述你的理想旅程。","",""],
+[49,"travel","智慧眼鏡：翻譯與導航直接進耳朵","長按鏡框觸控板說「開始即時翻譯」，就能聽到超過 70 種語言的語音翻譯（由 Google 翻譯驅動）；也能用語音設定目的地，在耳邊聽 Google 地圖的步行、騎車或開車導航。","長按智慧眼鏡觸控板，說出指令或目的地。","開始即時翻譯。","即時翻譯支援超過 70 種語言；需智慧眼鏡裝置。"],
+[50,"travel","Google Flights 的 Flight Deals 找便宜機票","日期或目的地有彈性時，從 Google Flights 左上選單開啟 Flight Deals，描述理想假期即可。它用即時的 Google Flights 資料，跨數百家航空公司與訂票網站找符合的優惠，包括你可能沒想到的目的地。","在 Google Flights 左上選單開啟 Flight Deals，描述你的假期。","今年冬天一週的旅行，去一個美食很棒的城市，只要直飛。",""],
+[51,"travel","Ask Maps 回答真實世界的複雜問題","由 Gemini 模型與 3 億個地點的即時資訊驅動，在 Google 地圖裡用對話方式問複雜的即時問題；準備出發時，還會給「出發前須知」的內行提示、天氣與停車資訊。","在 Google 地圖中使用 Ask Maps，直接用對話提問。","今晚有哪個有燈光的公共網球場可以打球？","資訊涵蓋 3 億個地點。"],
+[52,"travel","秒搜你存在 Google 地圖清單裡的地點","不用再滑過幾百個收藏圖釘，用 Ask Maps 幾秒就能找到清單裡的地點；它會跨清單查看並確認即時空位，讓你挑好就出發。","在 Google 地圖用 Ask Maps 詢問你的清單。","我清單裡收藏的哪些地點，未來 30 分鐘內有 5 個人的空位？",""],
+[53,"travel","地圖導航中用 Gemini 免手問答","開車、步行或騎車導航時，不用停下來打字，就能請 Gemini 找沿途停靠點、探索附近有什麼，或分享預計抵達時間。","導航進行中直接開口問 Gemini。","OK Google，我現在在哪個社區？／附近評價最高的餐廳有哪些？","支援開車、步行與騎車導航。"],
+[54,"travel","在 Gemini 比較旅行風格、控制預算","給 Gemini 每天或整趟的支出上限，請它並排比較不同行程，快速權衡取捨。","在 Gemini 應用程式說明預算與需求。","幫我規劃 5 天美國西南部露營與國家公園行程，每天約 350 美元，並給我獨自療癒之旅與省錢背包客兩種變化版本。",""],
+[55,"travel","在 AI 模式追蹤機票價格","描述想飛去哪、何時飛，請 AI 模式監控價格；目的地與日期的價格有變化時，會寄電子郵件通知你。","在搜尋 AI 模式說明航線與日期，下提示詞。","幫我追蹤這些機票價格。","價格變化時以電子郵件通知。"],
+[56,"photo","Google 相簿 Video Remix，幾秒換風格","在相簿的 Create（建立）分頁用 Video Remix（由 Gemini Omni 驅動），幾下就能套用電影感重新打光、換掉單調背景，或加上水彩、素描本、油畫效果。","打開 Google 相簿 Create 分頁，選 Video Remix 處理你的影片片段。","",""],
+[57,"photo","把片段變成跟著節拍剪的影片","同樣在相簿 Create 分頁，點「影片製作工具」描述你想要的精華影片，挑選喜歡的照片與片段、套用精選範本，智慧節拍對齊會把剪輯點對準配樂節奏。","在 Google 相簿 Create 分頁點 video maker，描述想要的精華影片並選素材。","",""],
+[58,"photo","用說的就能修照片","Ask Photos 能快速修飾照片，也能處理較複雜的多步驟編輯；只要描述你想要的修改即可。","在 Google 相簿對照片描述想要的編輯。","讓它變得更好看。／去掉反光，並把我的眼睛睜開。",""],
+[59,"photo","Google 相簿 Recap 回顧你的一年","在相簿應用程式頂部開啟 2026 Recap；開啟相簿的 Gemini 功能後，Recap 會加上精選故事、趣味主題（例如你不知不覺已具備資格的職業）與個人化說明文字。分享前還能更換或隱藏照片、挑選配樂來調整。","打開 Google 相簿頂部的 2026 Recap，調整照片與配樂後分享。","","個人化故事與說明文字需開啟相簿的 Gemini 功能。"],
+[60,"photo","Nano Banana 產生反映你生活的圖片","連接個人化智慧與你的 Google 應用程式後，一句簡短提示詞就能運用你的偏好與 Google 相簿圖庫產生圖片，不用手動上傳。","在 Gemini 應用程式連接個人化智慧後，下提示詞。","畫一張我在荒島上必備物品的圖片。","需連接個人化智慧與 Google 應用程式。"],
+[61,"photo","Nano Banana 3 只改圖片的其中一部分","挑出圖片的單一部分，例如外套、招牌或產品，只改那裡、其他保持不變；也能用指定色碼（hex）幫物件換色，或製作透明背景貼圖。","在 Gemini 中選取圖片的特定部分，描述要改的內容。","","支援指定 hex 色碼換色與透明背景貼圖。"],
+[62,"safe","Ask Family Link：用問的就能改家長控制","內建在 Google Family Link 應用程式中，可以查看孩子的數位習慣、得到量身建議，並直接在對話裡更新孩子的裝置設定。","打開 Family Link 應用程式，用 Ask Family Link 提問或下指令。","晚餐時間鎖定 Alex 的手機。／把就寢停用時間調整到晚上 8 點。／給 30 分鐘額外螢幕時間。",""],
+[63,"safe","SynthID Detector 辨識 AI 產生或竄改的媒體","上傳圖片、影片或音訊片段，就能檢查它是否帶有來自 Google 或合作夥伴 AI 工具的 SynthID 浮水印，判斷是否由 AI 產生或編輯。","到 SynthID Detector 上傳圖片、影片或音訊進行檢查。","","檢查的是 SynthID 浮水印，來源為 Google 或合作夥伴 AI 工具。"],
+[64,"safe","自訂你看到的廣告，並了解背後是誰","點搜尋、YouTube 或 Discover 上任何廣告的三點選單，可查看廣告主的驗證資訊與「這則廣告如何製作」，其中可能揭露是否使用了生成式 AI。也能隨時到 My Ad Center 設定廣告偏好、限制敏感主題。","點廣告的三點選單查看資訊；到 My Ad Center 調整偏好。","",""],
+[65,"safe","檢查第三方存取權限，改用通行金鑰","花兩分鐘跑一次 Google 安全檢查，查看已登入的裝置、移除不再使用的第三方應用程式存取權，並設定通行金鑰（passkeys），讓釣魚仿冒網站騙不到你的密碼。","執行 Google Security Checkup（安全檢查），檢視裝置與第三方存取，並設定通行金鑰。","",""],
+[66,"safe","辨識現代廣告詐騙，發現可疑就檢舉","Google 表示，去年 Gemini 協助在廣告被任何人看到前，封鎖了超過 99% 違反政策的廣告，並嚴格禁止欺騙與冒充廣告。避免詐騙的方法：留意好得不像真的優惠、仔細核對網址，並用三點選單檢舉可疑廣告。","看到可疑廣告時，核對網址，並透過三點選單檢舉。","","超過 99% 為 Google 公布的去年封鎖比例。"],
+[67,"safe","Pixel 11 上讓 Gemini 對話式篩選陌生來電","陌生號碼打來時點選篩選，Gemini 會以自然的一來一往詢問對方來意，同時在螢幕顯示即時逐字稿，你可以隨時接聽或掛斷，主導權在你。","在 Pixel 11 陌生來電時，點選篩選來電。","","限 Pixel 11。"],
+[68,"safe","用圈選搜尋或 Lens 檢查簡訊是不是詐騙","簡訊看起來怪怪的？長按 Android 裝置的主畫面按鈕或導航列開啟圈選搜尋，圈住不確定的訊息，就會看到 AI 摘要提供的指引與建議下一步，在你點連結或分享個人資訊前先判斷。Lens 也能做到：截圖後在 Google 應用程式開啟 Lens，點那張截圖即可。","Android：長按主畫面按鈕或導航列，圈選訊息。或截圖後用 Google 應用程式的 Lens 開啟。","","Lens 方式支援 Android 與 iOS 的 Google 應用程式。"],
+[69,"safe","直接在 Android 設定裡設螢幕時間與停用時段","Android 家長控制內建在設定中，以 PIN 碼保護，可設定每日螢幕時間、排程夜間鎖定裝置的停用時段、依內容分級篩選 Google Play 下載，以及限制或封鎖特定應用程式。","在 Android 設定中開啟家長控制，設定時間、停用時段與應用程式限制。","","限更新到 Android 17 的 Android 裝置；以 PIN 碼保護。"],
+[70,"safe","選一位信任的人，幫你找回 Google 帳戶","遺失手機或被鎖在帳戶外時，Recovery Contacts（復原聯絡人）讓朋友或家人協助確認「真的是你」。最多可加入 10 位復原聯絡人，他們永遠不會取得你的帳戶或個人資訊存取權。","在 Google 帳戶設定中加入復原聯絡人。","","最多 10 位；聯絡人不會取得帳戶或個人資訊存取權。"]
+];
+var catName={};CATS.forEach(function(c){catName[c.id]=c.name});
+var activeCat="all";
+var nav=document.getElementById("catnav");
+var cardsEl=document.getElementById("cards");
+var infoEl=document.getElementById("resultinfo");
+var qEl=document.getElementById("q");
+var catTitleEl=document.getElementById("cattitle");
+function countFor(id){if(id==="featured")return FEATURED.length;return id==="all"?TIPS.length:TIPS.filter(function(t){return t[1]===id}).length}
+function renderNav(){
+ nav.innerHTML="";
+ CATS.forEach(function(c){
+  var b=document.createElement("button");
+  b.type="button";b.className="catbtn"+(c.id===activeCat?" active":"");b.setAttribute("style",colorStyle(c.id));
+  b.setAttribute("aria-pressed",c.id===activeCat?"true":"false");
+  var s=document.createElement("span");s.textContent=c.name;
+  var n=document.createElement("span");n.className="count";n.textContent=countFor(c.id)+" 項";
+  b.appendChild(s);b.appendChild(n);
+  b.addEventListener("click",function(){activeCat=c.id;render()});
+  nav.appendChild(b);
+ });
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function render(){
+ renderNav();
+ var q=qEl.value.trim().toLowerCase();
+ var pool=activeCat==="featured"?FEATURED.map(function(f){return TIPS.filter(function(t){return t[0]===f[0]})[0]}):TIPS;
+ var list=pool.filter(function(t){
+  if(activeCat!=="all"&&activeCat!=="featured"&&t[1]!==activeCat)return false;
+  if(!q)return true;
+  var why=FEATURED_MAP[t[0]]?FEATURED_MAP[t[0]][1]+" "+FEATURED_MAP[t[0]][2]:"";
+  var hay=(t[0]+" "+catName[t[1]]+" "+t[2]+" "+t[3]+" "+t[4]+" "+t[5]+" "+t[6]+" "+why).toLowerCase();
+  return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1});
+ });
+ var scope=activeCat==="all"?"全部 70 項":catName[activeCat];
+ catTitleEl.setAttribute("style",colorStyle(activeCat));
+ catTitleEl.innerHTML=esc(scope)+((activeCat==="all"||activeCat==="featured")?'':'<span class="cat-count">'+list.length+' 項</span>');
+ infoEl.innerHTML=q?("在「"+esc(scope)+"」中搜尋「"+esc(qEl.value.trim())+"」，符合 <strong>"+list.length+"</strong> 項。"):("目前顯示「"+esc(scope)+"」，共 <strong>"+list.length+"</strong> 項。"+(activeCat==="featured"?"這是從 70 項中精選重複顯示，先論文、後教學與開發，不計入 9 大分類加總。":""));
+ if(!list.length){cardsEl.innerHTML='<div class="empty">找不到符合的技巧。<br>換個關鍵字試試，或清除搜尋、切換到「全部 70 項」。</div>';return}
+ cardsEl.innerHTML=list.map(function(t){
+  var h='<article class="card" style="'+colorStyle(t[1])+'">';
+  if(activeCat==="featured"&&FEATURED_MAP[t[0]])h+='<div class="why"><span class="group">'+esc(FEATURED_MAP[t[0]][1])+'</span><b>為什麼適合你：</b>'+esc(FEATURED_MAP[t[0]][2])+'</div>';
+  h+='<div class="cardhead"><div class="num">'+t[0]+'</div><div><div class="catlabel">'+esc(catName[t[1]])+'</div><h3>'+esc(t[2])+'</h3></div></div>';
+  h+='<p class="sec what"><b class="tag tag-what">這是什麼／能做什麼</b>'+esc(t[3])+'</p>';
+  h+='<p class="sec how"><b class="tag tag-how">怎麼用</b>'+esc(t[4])+'</p>';
+  if(t[5])h+='<div class="prompt"><div class="plabel">提示詞／說法範例（中文版）</div><p>'+esc(t[5])+'</p><button type="button" class="copybtn" data-prompt="'+esc(t[5])+'">複製提示詞</button></div>';
+  if(t[6])h+='<div class="limit"><b class="tag tag-limit">注意限制</b>'+esc(t[6])+'</div>';
+  h+='</article>';return h;
+ }).join("");
+ Array.prototype.forEach.call(cardsEl.querySelectorAll(".copybtn"),function(btn){
+  btn.addEventListener("click",function(){
+   var text=btn.getAttribute("data-prompt");
+   function done(){btn.textContent="已複製 ✓";setTimeout(function(){btn.textContent="複製提示詞"},1800)}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback()})}else{fallback()}
+   function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){btn.textContent="複製失敗，請長按選取文字"}document.body.removeChild(ta)}
+  });
+ });
+}
+qEl.addEventListener("input",render);
+document.getElementById("clear").addEventListener("click",function(){qEl.value="";render();qEl.focus()});
+render();
+</script>
+</body>
+</html>
